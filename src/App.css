@@ -1,0 +1,273 @@
+:root {
+  --primary-color: #4caf50;
+  --primary-hover: #45a049;
+  --bg-app: #a0cbda;
+  --bg-card: #ffffff;
+  --text-main: #213547;
+  --border-color: #ddd;
+
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Logos */
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms, transform 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+  transform: scale(1.05);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+/* Container */
+.app {
+  max-width: 650px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: var(--bg-app);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Progress Indicator */
+.progress-indicator {
+  margin: 1rem 0 2rem;
+}
+
+.steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+/* Optional: Adds a line connecting the steps */
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #ccc;
+  z-index: 0;
+  transform: translateY(-50%);
+}
+
+.step {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eee;
+  display: inline;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #666;
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+.step h2 {
+  background: #ddcccc;
+  color: black;
+}
+
+.step.active {
+  background: var(--primary-color);
+  color: white;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
+}
+
+.step-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #444;
+}
+
+/* Form Styles */
+.form-container {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  text-align: left;
+  color: #213547;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+.form-group.checkbox {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.form-group.checkbox label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 500; /* Slightly lighter than headers */
+  margin-bottom: 0; /* Remove default label bottom margin */
+}
+.form-group.checkbox input[type="checkbox"] {
+  width: auto; /* Prevent checkbox from stretching to 100% */
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+.summary-section {
+  margin: 1rem 0;
+  display: inline;
+  font-family: monospace;
+}
+
+/* Buttons */
+.navigation-buttons {
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.error-text {
+  color: #d32f2f;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+.form-group input.error,
+.form-group select.error {
+  border-color: #d32f2f;
+}
+
+/* Radio Group styling */
+.radio-group {
+  display: flex;
+  flex-direction: column; /* Stacked for better mobile readability */
+  gap: 10px;
+  padding: 0.5rem 0;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+.radio-group input[type="radio"] {
+  width: auto; /* Prevent radio from stretching to 100% */
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+@media (min-width: 480px) {
+  .radio-group {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+}
+
+/* Animations */
+@media (prefers-reduced-motion: no-preference) {
+  .logo.react {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 480px) {
+  #root {
+    padding: 1rem;
+  }
+  .app {
+    padding: 1rem;
+  }
+  .step-labels {
+    display: none;
+  } /* Hide labels on very small screens */
+}
